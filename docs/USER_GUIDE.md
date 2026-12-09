@@ -33,7 +33,7 @@ Open **Manuscript**:
 
 ## 4. Create artwork and covers
 
-**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP uploads. Images are optimized and stored in the current browser project (up to 8 per book). The procedural SVG colouring-page generator remains available as a simple fallback. Generated image quality, resolution and rights must be reviewed before print.
+**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP/SVG uploads. Images are optimized and stored in the current browser project (up to 8 per book, with a 3.6 MB project artwork budget). Use **Insert in manuscript** on an artwork card to append an artwork marker to the manuscript; the editor opens so you can move that marker to the exact position you want. Referenced images render inline in both the HTML preview and PDF. Images not referenced in the manuscript are added as full-page plates at the end. Check the DPI warning; KDP requires 300 DPI minimum. The procedural SVG colouring-page generator creates 300-DPI-scale artwork and can add the page directly to the project's print illustrations.
 
 **Cover** lets you choose a colour, tagline, author, paper type and page count / trim settings. The full-wrap SVG concept includes front, spine and back areas with a calculated estimated spine. The back cover uses the description from your book brief.
 
@@ -50,11 +50,11 @@ Open **Interior**:
 - Export the printable HTML preview.
 - Export an interior PDF proof and full-wrap cover PDF concept from the Export tab.
 
-Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. The generated PDF is a review proof, not a certified PDF/X production file. It uses standard PDF fonts, may replace unsupported non-Latin glyphs, and does not verify image DPI or guarantee final pagination. Inspect every page and use the KDP Previewer. The cover PDF is a concept only; use the exact downloaded KDP cover template to verify spine, bleed, barcode and safe zones.
+Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. The generated PDF is a print-layout proof with embedded image assets, alternating gutter margins, page numbering and an even page count. The actual page count is saved back to the project. To preserve Sinhala, Tamil, Japanese or other non-Latin text, upload a licensed font that includes those characters and scripts in Interior setup before exporting. The selected font is embedded and subsetted into the PDF. The font file is used only for the current browser session and is not included in project backups. Artwork is placed on separate full-page plates after the manuscript; check the reported effective DPI and use 300 DPI or higher. The cover PDF uses the saved page count, paper-specific spine factor and 0.125-inch bleed. It includes the selected cover image and a reserved barcode zone. It remains a proof: compare the final file with the exact downloaded KDP template and run KDP Print Previewer before upload.
 
 ## 6. Run the KDP preparation checks
 
-The project **KDP checklist** and global **KDP checker** review entered metadata, manuscript length, page count, trim and ink compatibility, cover setup and rights confirmation.
+The project **KDP checklist** reviews entered metadata, manuscript content, page count, trim and ink compatibility, cover setup, rights, selected embedded font, freshness of the interior proof, and the last exported artwork DPI report. The global **KDP checker** reviews the saved project metadata and print settings.
 
 These are preparation reminders, not a guarantee that a file will pass KDP. Final requirements depend on the exact marketplace, binding, trim, paper and content.
 
