@@ -22,7 +22,7 @@ Start projects for:
 - Create and organize multiple book projects in a searchable library.
 - Browser-local auto-save for manuscripts, notes, metadata, artwork settings and print setup.
 - Format-specific starter outlines and manuscript structures.
-- Manuscript editor with word count and optional Gemini AI drafting / continuation using your own API key.
+- Manuscript editor with word count and optional Gemini 3.5 Flash-Lite AI drafting / continuation through Google's Interactions API using your own API key.
 - AI Studio book-planning workflow: suggested title, subtitle, reader-facing description, keyword phrases, category ideas, cover tagline and original cover-art direction, with explicit accept-before-apply controls.
 - AI art direction: a book-specific visual style guide, character-continuity notes and page/scene-specific, production-ready illustration prompts.
 - Generate planned illustrations directly from the AI plan or open/edit each prompt in the illustration studio; generated images remain reviewable and project-local.
