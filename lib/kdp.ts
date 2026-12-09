@@ -50,8 +50,8 @@ export function getKdpChecks(book: KdpBook) {
     { label: "Paperback page count in range", ok: pages >= minimumPages && pages <= maximumPages, detail: "Allowed page range for this selection is " + minimumPages + "–" + maximumPages + " pages." },
     { label: "Trim size selected", ok: !!book.trim && !!trimSizes[book.trim], detail: book.trim || "Choose a supported trim size." },
     { label: "Ink option supports this trim", ok: !colorTrimUnsupported, detail: colorTrimUnsupported ? "Standard colour is not listed for this A4 trim size." : "Check the current KDP options for your marketplace." },
-    { label: "Paper and bleed reviewed", ok: !!book.paper, detail: "Confirm paper, ink, bleed and margins." },
-    { label: "Cover design prepared", ok: !!book.coverColor && !!book.coverTagline, detail: "Verify cover art and exact dimensions against the KDP template." },
+    { label: "Paper and bleed settings present", ok: !!book.paper, detail: "Review paper, ink, bleed and margins against your final KDP option." },
+    { label: "Cover concept details entered", ok: !!book.coverColor && !!book.coverTagline, detail: "This is only a design concept; verify artwork, barcode area and exact dimensions against the KDP template." },
     { label: "Content rights checked", ok: book.rights === "owned" || book.rights === "licensed", detail: "Confirm rights for text, artwork, fonts and other assets." }
   ];
 }
