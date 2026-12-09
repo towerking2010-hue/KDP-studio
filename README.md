@@ -6,7 +6,8 @@ A browser-based workspace for planning, writing, designing and preparing books f
 
 - Create projects for novels and fiction, colouring books, children's books, non-fiction, journals/planners and workbooks.
 - Save project details, author/subtitle, trim-size settings, notes and manuscript drafts in browser local storage.
-- Edit a manuscript in a simple Markdown/plain-text editor; create starter pages and format-aware outlines.
+- Edit a manuscript in a Markdown/plain-text editor; create starter pages and format-aware outlines.
+- Optional Gemini-powered original drafting in the browser using your own Google AI Studio API key.
 - Generate original procedural SVG colouring-page patterns (flowers, mandalas, geometric designs and stars).
 - Design a basic front-cover concept with editable colour and text, and preview interior trim settings.
 - Use a KDP preparation checklist for metadata, manuscript, trim size and preflight reminders.
@@ -22,12 +23,17 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Optional Gemini drafting
+
+Open a book, go to **Manuscript**, enter your Google AI Studio Gemini API key and save it in the browser. The key is kept in local browser storage and sent directly from your browser to Google's API. Use a key you control, check Google's current quotas and terms, and do not use a shared/public computer. AI-generated material must be reviewed, fact-checked and checked for rights before publishing. The key is optional; templates and the editor work without it.
+
 ## Important limitations
 
 This version is a local-first creation studio, not a complete automated publishing service.
 
-- Projects are stored in the current browser only. Clearing browser data or switching devices can remove access; export and back up your work.
-- There is no connected AI provider yet. Starter outlines and pages are deterministic templates, not AI-generated prose or illustrations.
+- Projects and the optional Gemini key are stored in the current browser only. Clearing browser data or switching devices can remove access; export and back up your work.
+- AI drafting requires your own API key and may be subject to provider quotas, availability, billing and regional access. No AI image-generation provider is connected.
+- Colouring illustrations are procedural SVG patterns, not a full AI illustration engine.
 - The cover tool creates a front-cover concept only. It does not calculate or compose a full wraparound cover/spine.
 - Browser print is a preview/export aid, not a guaranteed KDP-compliant interior PDF. Manuscripts need professional typesetting and PDF preflight.
 - KDP requirements vary by format, trim size, page count, paper and bleed. Always use the current KDP templates and previewer before uploading.
