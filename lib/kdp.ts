@@ -113,7 +113,8 @@ export function markdownToHtml(source: string, artwork: NonNullable<KdpBook["art
 }
 export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bleed: boolean) {
   const dims = trimSizes[trim] || [6, 9];
-  const margins = paperbackMargins(pages, bleed);\n  const outsideMargin = margins.outside + (bleed ? 0.125 : 0);
+  const margins = paperbackMargins(pages, bleed);
+  const outsideMargin = margins.outside + (bleed ? 0.125 : 0);
   const width = dims[0] + (bleed ? 0.125 : 0);
   const height = dims[1] + (bleed ? 0.25 : 0);
   const title = escapeHtml(book.title);
