@@ -21,13 +21,22 @@ export function paperbackMargins(pageCount: number, bleed: boolean) {
   return { gutter, outside: bleed ? 0.375 : 0.25 };
 }
 
-export function paperbackPageLimits(trim: string, paper: string) {
-  const wideSquareOrLarge = trim === "8.5 x 11 in" || trim === "8.5 x 8.5 in";
+export function paperbackSpineWidth(pageCount: number, paper: string): number {
+  const pages = Math.max(0, Math.floor(Number(pageCount) || 0));
+  const factor = paper === "cream" ? 0.0025
+    : paper === "groundwood" ? 0.00235
+    : paper === "premium" ? 0.002347
+    : 0.002252; // white and standard-colour stock
+  return pages * factor;
+}
+
+export function paperbackPageLimits(trim: string, paper: string): number {
+  const large = trim === "8.5 x 11 in" || trim === "8.5 x 8.5 in";
   const a4 = trim === "8.27 x 11.69 in";
-  const compactLandscape = trim === "8.25 x 6 in" || trim === "8.25 x 8.25 in";
-  if (wideSquareOrLarge) return paper === "cream" ? 550 : paper === "groundwood" ? 578 : paper === "standard" ? 600 : 590;
-  if (a4) return paper === "cream" ? 730 : paper === "groundwood" ? 764 : paper === "premium" ? 590 : 780;
-  if (compactLandscape) return paper === "cream" ? 750 : paper === "groundwood" ? 784 : paper === "standard" ? 600 : paper === "premium" ? 800 : 800;
+  const compact = trim === "8.25 x 6 in" || trim === "8.25 x 8.25 in";
+  if (large) return paper === "cream" ? 550 : paper === "groundwood" ? 578 : paper === "standard" ? 600 : 590;
+  if (a4) return paper === "cream" ? 730 : paper === "groundwood" ? 764 : paper === "standard" ? 0 : paper === "premium" ? 590 : 780;
+  if (compact) return paper === "cream" ? 750 : paper === "groundwood" ? 784 : paper === "standard" ? 600 : 800;
   return paper === "cream" ? 776 : paper === "groundwood" ? 812 : paper === "standard" ? 600 : 828;
 }
 
