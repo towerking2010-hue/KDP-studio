@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#191a22;font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.font-display{font-family:'Manrope',sans-serif}.sidebar-link{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;color:#777987;font-size:13px;font-weight:600;transition:.2s}.sidebar-link:hover,.sidebar-link.active{background:#efedff;color:#6654d8}.panel{background:#fff;border:1px solid #eeedf0;border-radius:18px;box-shadow:0 8px 28px rgba(30,26,55,.035)}.soft-scroll::-webkit-scrollbar{width:6px}.soft-scroll::-webkit-scrollbar-thumb{background:#dedce7;border-radius:8px}.book-card{transition:transform .2s,box-shadow .2s}.book-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(30,26,55,.09)}
