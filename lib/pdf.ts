@@ -13,7 +13,7 @@ async function loadFonts(pdf:PDFDocument,fontBytes?:Uint8Array){if(fontBytes?.le
 function drawFooter(page:PDFPage,pageNo:number,font:PDFFont){const label=String(pageNo),size=8;page.drawText(label,{x:(page.getWidth()-font.widthOfTextAtSize(label,size))/2,y:pt(.28),size,font,color:rgb(.42,.42,.45)});}
 export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:number,bleed:boolean,artwork:PdfArtwork[]=[],fontBytes?:Uint8Array):Promise<InteriorPdfResult>{
  const pdf=await PDFDocument.create(),fonts=await loadFonts(pdf,fontBytes),[trimW,trimH]=trimSizes[trim]||[6,9],pageW=pt(trimW+(bleed?.125:0)),pageH=pt(trimH+(bleed?.25:0)),m=paperbackMargins(Math.max(24,_pageEstimate),bleed),gutter=pt(m.gutter),outside=pt(m.outside),top=pt(.65),bottom=pt(.65),lowDpiImages:string[]=[];
- pdf.setTitle(book.title);pdf.setAuthor(book.author||"");pdf.setSubject("KDP paperback interior proof");pdf.setCreator("KDP Studio");
+
  const makePage=()=>pdf.addPage([pageW,pageH]);
  const titlePage=makePage(),titleFont=fonts.bold,center=(page:PDFPage,text:string,size:number,font:PDFFont,y:number)=>{if(!text)return;const t=fonts.usedFallbackFont?safeText(text):text;page.drawText(t,{x:(pageW-font.widthOfTextAtSize(t,size))/2,y,size,font,color:rgb(.1,.1,.13)});};
  center(titlePage,book.title,24,titleFont,pageH-pt(2.25));if(book.subtitle)center(titlePage,book.subtitle,13,fonts.italic,pageH-pt(2.85));center(titlePage,"By "+(book.author||""),11,fonts.regular,pageH-pt(3.55));
@@ -43,7 +43,7 @@ export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:nu
 export type CoverPdfResult={blob:Blob;spineWidth:number;coverWidth:number;coverHeight:number;coverImageDpi?:number};
 export async function buildCoverPdf(book:KdpBook,trim:string,pages:number,paper:string,coverArtwork?:PdfArtwork|null,fontBytes?:Uint8Array):Promise<CoverPdfResult>{
  const pdf=await PDFDocument.create(),fonts=await loadFonts(pdf,fontBytes),[w,h]=trimSizes[trim]||[6,9],spine=paperbackSpineWidth(pages,paper),bleed=.125,width=w*2+spine+bleed*2,height=h+bleed*2,page=pdf.addPage([pt(width),pt(height)]),hex=(book.coverColor||"#6656c9").replace("#",""),c=hex.length===6?rgb(parseInt(hex.slice(0,2),16)/255,parseInt(hex.slice(2,4),16)/255,parseInt(hex.slice(4,6),16)/255):rgb(.4,.33,.78),backW=pt(w),spineW=pt(spine),frontX=pt(bleed+w+spine),trimH=pt(h),trimY=pt(bleed);
- pdf.setTitle(book.title+" — paperback cover proof");pdf.setAuthor(book.author||"");pdf.setCreator("KDP Studio");
+
  page.drawRectangle({x:0,y:0,width:pt(width),height:pt(height),color:c});
  let coverImageDpi:number|undefined;const coverSafe=pt(.25),centerText=(text:string,font:PDFFont,size:number,x:number,y:number,maxWidth:number,color=rgb(1,1,1))=>{const value=fonts.usedFallbackFont?safeText(text):text;let s=size;while(s>7&&font.widthOfTextAtSize(value,s)>maxWidth)s-=.5;page.drawText(value,{x:x-font.widthOfTextAtSize(value,s)/2,y,size:s,font,color});};
  if(coverArtwork){try{const bytes=dataBytes(coverArtwork.dataUrl),img=coverArtwork.mimeType==="image/png"?await pdf.embedPng(bytes):await pdf.embedJpg(bytes),maxW=backW-2*coverSafe,maxH=trimH-2*coverSafe,scale=Math.min(maxW/img.width,maxH/img.height),iw=img.width*scale,ih=img.height*scale;page.drawImage(img,{x:frontX+(backW-iw)/2,y:trimY+(trimH-ih)/2,width:iw,height:ih});coverImageDpi=Math.round(Math.min(img.width/(iw/72),img.height/(ih/72)));}catch{/* retain colour background when image cannot be embedded */}}
