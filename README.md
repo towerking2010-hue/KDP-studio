@@ -29,7 +29,7 @@ Start projects for:
 - Paperback cover concept designer with trim/paper-based spine estimate and full-wrap SVG concept export.
 - Interior setup for supported trim sizes, paper/ink and bleed selection.
 - Printable HTML interior preview with trim-size page setup and mirrored gutter/outside margins.
-- Client-generated interior PDF with trim dimensions, alternating mirrored gutter margins, page numbers, title/copyright pages, full-page artwork plates, and even-page-count handling.
+- Client-generated interior PDF with trim dimensions, alternating mirrored gutter margins, page numbers, title/copyright pages, inline manuscript illustrations, unplaced full-page artwork plates, and even-page-count handling.
 - Print PDF exports require a user-selected, licensed TTF/OTF/WOFF/WOFF2 font; choose one that covers every script used in the manuscript.
 - Actual generated PDF page count is written back to the project and the cover export is gated until a fresh interior proof has been generated.
 - Full-wrap cover PDF/SVG concepts with paper-specific KDP spine calculation, 0.125-inch bleed, selected front-cover artwork, and a reserved barcode zone.
