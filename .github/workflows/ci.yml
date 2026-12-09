@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, 'feature/**']
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,4 +15,5 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx next build
+      - run: npm run typecheck
+      - run: npm run build

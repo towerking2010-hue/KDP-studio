@@ -1,20 +1,39 @@
 # KDP Studio
 
-A browser-based workspace for planning, writing, designing and preparing books for Amazon Kindle Direct Publishing.
+KDP Studio is a local-first book creation workspace for planning, writing, designing and preparing books that you intend to publish yourself through Amazon Kindle Direct Publishing.
+
+## Book formats
+
+Start projects for:
+- Novels and fiction
+- Colouring books
+- Children's picture books
+- Non-fiction and guides
+- Journals and planners
+- Workbooks and activity books
+- Poetry and verse
+- Memoirs and biographies
+- Cookbooks and recipe collections
+- Comics and graphic novels
+- Low-content logbooks
 
 ## Working features
 
-- Create projects for novels and fiction, colouring books, children's books, non-fiction, journals/planners and workbooks.
-- Save project details, author/subtitle, trim-size settings, notes and manuscript drafts in browser local storage.
-- Edit a manuscript in a Markdown/plain-text editor; create starter pages and format-aware outlines.
-- Optional Gemini-powered original drafting in the browser using your own Google AI Studio API key.
-- Generate original procedural SVG colouring-page patterns (flowers, mandalas, geometric designs and stars).
-- Design a front-cover concept and export a full-wrap paperback SVG with estimated spine and bleed dimensions based on trim size, page count and paper selection.\n- Preview interior trim settings and page setup.
-- Use a KDP preparation checklist for metadata, manuscript, trim size and preflight reminders.
-- Export manuscript source as Markdown or text, export SVG artwork, or use browser print to save a preview as PDF.
-- Responsive dashboard, project library and studio navigation.
+- Create and organize multiple book projects in a searchable library.
+- Browser-local auto-save for manuscripts, notes, metadata, artwork settings and print setup.
+- Format-specific starter outlines and manuscript structures.
+- Manuscript editor with word count and optional Gemini AI drafting / continuation using your own Google AI Studio API key.
+- Book details workspace for author, subtitle, customer-facing description, keywords, categories/themes, language and rights confirmation.
+- Procedural SVG colouring-page generator with several styles.
+- Paperback cover concept designer with trim/paper-based spine estimate and full-wrap SVG concept export.
+- Interior setup for supported trim sizes, paper/ink and bleed selection.
+- Printable HTML interior preview with trim-size page setup and mirrored gutter/outside margins. Open the exported HTML in a browser and use Print → Save as PDF for a draft proof.
+- KDP preparation checklist based on the entered project details.
+- Export manuscript as Markdown or TXT, interior HTML preview, cover SVG concept, colouring SVG, KDP metadata sheet and complete project JSON.
+- Library backup and restore as JSON.
+- Responsive dashboard and project workspaces.
 
-## Run locally
+## Quick start guide\n\nSee [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the complete workflow from project creation through manual KDP upload.\n\n## Run locally
 
 ```bash
 npm install
@@ -23,26 +42,36 @@ npm run dev
 
 Open http://localhost:3000.
 
+For a production build:
+
+```bash
+npm run typecheck
+npm run build
+npm start
+```
+
 ## Optional Gemini drafting
 
-Open a book, go to **Manuscript**, enter your Google AI Studio Gemini API key and save it in the browser. The key is kept in local browser storage and sent directly from your browser to Google's API. Use a key you control, check Google's current quotas and terms, and do not use a shared/public computer. AI-generated material must be reviewed, fact-checked and checked for rights before publishing. The key is optional; templates and the editor work without it.
+Open a project, go to **Manuscript**, enter your own Google AI Studio Gemini API key and save it in the browser. The key is stored in local browser storage and sent directly from your browser to Google's API when you request generation. Check Google's current availability, quotas, billing and terms. Do not save your key on a shared computer. AI output is a draft: edit it, fact-check it, check rights and review any required AI-content disclosures before publication.
 
-## Important limitations
+## Data and privacy
 
-This version is a local-first creation studio, not a complete automated publishing service.
+Projects are stored in the current browser's local storage. There is no account, cloud sync or server-side project database in this release. Export library backups regularly and keep them somewhere safe. Clearing browser data can remove local projects and the saved Gemini key.
 
-- Projects and the optional Gemini key are stored in the current browser only. Clearing browser data or switching devices can remove access; export and back up your work.
-- AI drafting requires your own API key and may be subject to provider quotas, availability, billing and regional access. No AI image-generation provider is connected.
-- Colouring illustrations are procedural SVG patterns, not a full AI illustration engine.
-- The cover tool exports an editable SVG full-wrap layout with a calculated spine and 0.125-inch bleed, but it is not a final KDP-ready cover PDF. Check the current KDP cover calculator/template for the exact final dimensions and barcode/safe zones.
-- Browser print is a preview/export aid, not a guaranteed KDP-compliant interior PDF. Manuscripts need professional typesetting and PDF preflight.
-- KDP requirements vary by format, trim size, page count, paper and bleed. Always use the current KDP templates and previewer before uploading.
-- There is no direct upload to KDP, cloud sync, user authentication or payment system.
+## Important production limits
 
-## Deployment
+KDP Studio helps prepare source material; it does not guarantee Amazon acceptance or replace the KDP Previewer.
 
-Deploy as a Next.js application (for example, on Vercel). Build with `npm run build`; do not configure a custom output directory.
+- The HTML interior is a layout preview / draft. It is not a certified print-ready PDF/X file, does not embed fonts, and does not inspect image DPI or flatten print layers.
+- The paperback cover export is an editable SVG concept, not a final print-ready cover PDF. Verify exact spine width, bleed, barcode and safe zones using the current [KDP Cover Calculator and Templates](https://kdp.amazon.com/en_US/cover-templates).
+- Page-count maxima, available trim sizes, paper options and margins vary by print option. Always check current KDP specifications and the downloaded template for the exact book.
+- Procedural colouring pages are simple vector patterns, not a full AI illustration engine.
+- There is no cloud collaboration, user authentication, payment system or direct upload to Amazon. You handle book setup, upload, pricing and publication in your own KDP account.
 
-## Publishing responsibility
+## Deploy the website\n\nThe project is a standard Next.js application and can be deployed on Vercel. Import `towerking2010-hue/KDP-studio`, keep the project root as the root directory, and use the default Next.js build settings (`npm run build`). The core workspace does not require environment variables. Gemini drafting uses the API key entered by the user in their own browser. A Vercel project and domain are not created by this repository until you connect your hosting account and deploy it.\n\n## KDP preparation references
 
-Authors must verify copyright and image rights, factual accuracy, quality, metadata, categories, pricing and any required AI-content disclosures. KDP Studio does not guarantee acceptance, sales or compliance and does not access your Amazon account.
+- [Paperback submission guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950)
+- [Trim size, bleed and margins](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6)
+- [KDP cover calculator](https://kdp.amazon.com/en_US/cover-templates)
+
+KDP Studio is an independent preparation tool and is not affiliated with or endorsed by Amazon.

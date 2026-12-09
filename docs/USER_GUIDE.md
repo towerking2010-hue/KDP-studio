@@ -1,0 +1,78 @@
+# KDP Studio — Quick User Guide
+
+## 1. Create a book
+
+1. Select **Create new book**.
+2. Enter a working title and choose the closest format.
+3. Add a short idea, intended reader, topic or story direction.
+4. Create the project. It appears in **My books**.
+
+Available starting formats include fiction, colouring books, children's picture books, non-fiction, journals, workbooks, poetry, memoirs, cookbooks, comics and logbooks.
+
+## 2. Complete the book brief
+
+Open the project and fill in:
+- Author / pen name and subtitle
+- Customer-facing book description
+- Keywords (comma-separated)
+- Categories or browse themes
+- Language
+- Content rights confirmation
+- Research notes and creative direction
+
+The project saves automatically in this browser. Use **Save** if you want to save immediately.
+
+## 3. Write the manuscript
+
+Open **Manuscript**:
+- Use **Starter outline** to insert a structure tailored to the chosen format.
+- Use **Starter pages** to add a longer working structure.
+- Write or paste your content in the editor.
+- The word and character counts update as you write.
+- The optional Gemini drafting feature requires your own Google AI Studio API key. Review all generated text; AI output is not automatically fact-checked or cleared for rights.
+
+## 4. Create artwork and covers
+
+**Illustrations** creates original procedural SVG colouring-page art. Choose a style, preview it and download the SVG. These patterns are basic vector artwork, not AI-generated illustrations.
+
+**Cover** lets you choose a colour, tagline, author, paper type and page count / trim settings. The full-wrap SVG concept includes front, spine and back areas with a calculated estimated spine. The back cover uses the description from your book brief.
+
+Always download the exact current KDP cover template for your binding, trim, paper and page count. The Studio SVG is a starting design, not a final print-ready cover PDF.
+
+## 5. Set up the interior
+
+Open **Interior**:
+- Choose a supported trim size.
+- Choose paper / ink.
+- Enter the expected final page count.
+- Enable full bleed only if the interior artwork reaches the page edges.
+- Review the estimated gutter and outside margins.
+- Export the printable HTML preview.
+
+Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. This is not a PDF/X production export and does not embed fonts or verify image DPI. Inspect every page and use the KDP Previewer.
+
+## 6. Run the KDP preparation checks
+
+The project **KDP checklist** and global **KDP checker** review entered metadata, manuscript length, page count, trim and ink compatibility, cover setup and rights confirmation.
+
+These are preparation reminders, not a guarantee that a file will pass KDP. Final requirements depend on the exact marketplace, binding, trim, paper and content.
+
+## 7. Export and back up
+
+From **Export** download:
+- Markdown or TXT manuscript source
+- Printable HTML interior preview
+- Full-wrap cover SVG concept
+- Colouring-page SVG
+- Project JSON backup
+- KDP metadata sheet
+
+From **Settings**, export the entire library as JSON. Store backups somewhere safe. Importing a backup replaces the current browser library.
+
+## 8. Publish manually
+
+Sign in to your own KDP account, create the book listing, enter metadata, upload your checked manuscript and cover files, set pricing and territories, and use KDP Previewer before submitting. KDP Studio does not access your Amazon account or upload/publish on your behalf.
+
+## Data safety
+
+All project content and the optional Gemini API key are stored in the browser's local storage. There is no cloud account or cross-device sync in this release. Do not clear browser data before backing up your projects.
