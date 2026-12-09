@@ -8,7 +8,7 @@ const pt=(inch:number)=>inch*72;
 const dataBytes=(dataUrl:string)=>{const base64=dataUrl.split(",")[1];if(!base64)throw new Error("An artwork image is missing its data.");const raw=atob(base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes;};
 const safeText=(value:string)=>value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x09\x0A\x0D\x20-\xFF]/g,"?");
 function wrap(text:string,font:PDFFont,size:number,width:number){const words=text.split(/\s+/).filter(Boolean),lines:string[]=[];let line="";for(const word of words){let candidate=line?line+" "+word:word;if(font.widthOfTextAtSize(candidate,size)>width){if(line)lines.push(line);line="";for(const char of word){const next=line+char;if(line&&font.widthOfTextAtSize(next,size)>width){lines.push(line);line=char;}else line=next;}}else line=candidate;}if(line)lines.push(line);return lines;}
-function blocks(source:string){return source.replace(/\r/g,"").split("\n").reduce<{kind:string;text:string}[]>((out,line)=>{const s=line.trim();if(!s)return out;const h=s.match(/^(#{1,3})\s+(.+)$/);if(h){out.push({kind:"h"+h[1].length,text:h[2]});return out;}const li=s.match(/^(?:[-*]|\d+[.)])\s+(.+)$/);if(li){out.push({kind:"li",text:li[1]});return out;}out.push({kind:"p",text:s});return out;},[]);}
+function blocks(source:string){return source.replace(/\r/g,"").split("\n").reduce<{kind:string;text:string;imageId?:string}[]>((out,line)=>{const s=line.trim();if(!s)return out;const img=s.match(/^!\[([^\]]*)\]\(artwork:([^)]+)\)$/);if(img){out.push({kind:"image",text:img[1]||"Illustration",imageId:img[2]});return out;}const h=s.match(/^(#{1,3})\s+(.+)$/);if(h){out.push({kind:"h"+h[1].length,text:h[2]});return out;}const li=s.match(/^(?:[-*]|\d+[.)])\s+(.+)$/);if(li){out.push({kind:"li",text:li[1]});return out;}out.push({kind:"p",text:s});return out;},[]);}
 async function loadFonts(pdf:PDFDocument,fontBytes?:Uint8Array){if(fontBytes?.length){pdf.registerFontkit(fontkit);const font=await pdf.embedFont(fontBytes,{subset:true});return {regular:font,bold:font,italic:font,usedFallbackFont:false};}return {regular:await pdf.embedFont(StandardFonts.TimesRoman),bold:await pdf.embedFont(StandardFonts.TimesRomanBold),italic:await pdf.embedFont(StandardFonts.TimesRomanItalic),usedFallbackFont:true};}
 function drawFooter(page:PDFPage,pageNo:number,font:PDFFont){const label=String(pageNo),size=8;page.drawText(label,{x:(page.getWidth()-font.widthOfTextAtSize(label,size))/2,y:pt(.28),size,font,color:rgb(.42,.42,.45)});}
 export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:number,bleed:boolean,artwork:PdfArtwork[]=[],fontBytes?:Uint8Array):Promise<InteriorPdfResult>{
@@ -22,18 +22,30 @@ export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:nu
  const margins=()=>({left:pageNo%2===1?gutter:outside,right:pageNo%2===1?outside:gutter});
  const nextPage=()=>{drawFooter(page,pageNo,fonts.regular);page=makePage();pageNo++;y=pageH-top;};
  const textLines=(text:string,font:PDFFont,size:number,leading:number,indent=0)=>{const mm=margins(),available=pageW-mm.left-mm.right-indent,cleaned=fonts.usedFallbackFont?safeText(text):text,lines=wrap(cleaned,font,size,available);for(const line of lines){if(y<bottom+leading)nextPage();const current=margins();page.drawText(line,{x:current.left+indent,y,size,font,color:rgb(.12,.12,.15)});y-=leading;bodyHasContent=true;}};
+ const usedArtwork=new Set<string>();
  for(const b of blocks(book.manuscript||"")){
+  if(b.kind==="image"){
+   const art=artwork.find(item=>item.id===b.imageId);
+   if(!art){textLines("[Missing illustration: "+b.text+"]",fonts.italic,9,13);continue;}
+   let image;try{const bytes=dataBytes(art.dataUrl);image=art.mimeType==="image/png"?await pdf.embedPng(bytes):await pdf.embedJpg(bytes);}catch{textLines("[Could not load illustration: "+art.name+"]",fonts.italic,9,13);continue;}
+   let mm=margins(),maxW=pageW-mm.left-mm.right,maxH=Math.min(pageH-top-bottom-pt(.3),pt(4.8)),scale=Math.min(maxW/image.width,maxH/image.height),drawW=image.width*scale,drawH=image.height*scale,caption=fonts.usedFallbackFont?safeText(b.text):b.text,captionLines=wrap(caption,fonts.italic,8,maxW),captionHeight=captionLines.length*10+6;
+   if(y-drawH-captionHeight<bottom){nextPage();mm=margins();maxW=pageW-mm.left-mm.right;maxH=Math.min(pageH-top-bottom-pt(.3),pt(4.8));scale=Math.min(maxW/image.width,maxH/image.height);drawW=image.width*scale;drawH=image.height*scale;captionLines=wrap(caption,fonts.italic,8,maxW);captionHeight=captionLines.length*10+6;}
+   const x=mm.left+(maxW-drawW)/2,yImage=y-drawH;page.drawImage(image,{x,y:yImage,width:drawW,height:drawH});y=yImage-6;
+   for(const line of captionLines){if(y<bottom+10)nextPage();const current=margins();page.drawText(line,{x:current.left+(maxW-fonts.italic.widthOfTextAtSize(line,8))/2,y,size:8,font:fonts.italic,color:rgb(.35,.35,.38)});y-=10;}
+   y-=10;bodyHasContent=true;usedArtwork.add(art.id);const dpiX=image.width/(drawW/72),dpiY=image.height/(drawH/72);if(Math.min(dpiX,dpiY)<300)lowDpiImages.push(art.name+" ("+Math.round(Math.min(dpiX,dpiY))+" DPI at placed size)");
+   continue;
+  }
   const heading=b.kind.startsWith("h"),size=b.kind==="h1"?20:b.kind==="h2"?15:b.kind==="h3"?12:10.5,font=heading?fonts.bold:fonts.regular,leading=size*(b.kind==="p"?1.5:1.35);
   if(heading){if(y<bottom+leading*3)nextPage();y-=b.kind==="h1"?15:b.kind==="h2"?10:6;}
-  if(b.kind==="li"){const mm=margins();if(y<bottom+leading*2)nextPage();const current=margins();page.drawText("•",{x:current.left+2,y,size:10,font:fonts.regular});textLines(b.text,font,size,leading,14);}
+  if(b.kind==="li"){if(y<bottom+leading*2)nextPage();const current=margins();page.drawText("-",{x:current.left+2,y,size:10,font:fonts.regular});textLines(b.text,font,size,leading,14);}
   else textLines(b.text,font,size,leading);
   y-=heading?9:8;
  }
  if(!bodyHasContent){textLines("Add your finished manuscript in the Writing studio before publishing.",fonts.italic,10,15);}
- for(const art of artwork){
+ for(const art of artwork.filter(item=>!usedArtwork.has(item.id))){
   let bytes:Uint8Array;try{bytes=dataBytes(art.dataUrl);}catch{continue;}
   let image;try{image=art.mimeType==="image/png"?await pdf.embedPng(bytes):await pdf.embedJpg(bytes);}catch{continue;}
-  nextPage();const mm=margins(),rightPage=pageNo%2===1,inside=rightPage?gutter:outside,maxW=bleed?pageW-gutter:pageW-mm.left-mm.right,maxH=bleed?pageH:pageH-top-bottom-pt(.3),scale=bleed?Math.max(maxW/image.width,maxH/image.height):Math.min(maxW/image.width,maxH/image.height),drawW=image.width*scale,drawH=image.height*scale,x=bleed?(rightPage?gutter:0):mm.left+(maxW-drawW)/2,yImage=bleed?(pageH-drawH)/2:bottom+(maxH-drawH)/2;
+  nextPage();const mm=margins(),rightPage=pageNo%2===1,maxW=bleed?pageW-gutter:pageW-mm.left-mm.right,maxH=bleed?pageH:pageH-top-bottom-pt(.3),scale=bleed?Math.max(maxW/image.width,maxH/image.height):Math.min(maxW/image.width,maxH/image.height),drawW=image.width*scale,drawH=image.height*scale,x=bleed?(rightPage?gutter:0):mm.left+(maxW-drawW)/2,yImage=bleed?(pageH-drawH)/2:bottom+(maxH-drawH)/2;
   page.drawImage(image,{x,y:yImage,width:drawW,height:drawH});const dpiX=image.width/(drawW/72),dpiY=image.height/(drawH/72);if(Math.min(dpiX,dpiY)<300)lowDpiImages.push(art.name+" ("+Math.round(Math.min(dpiX,dpiY))+" DPI at placed size)");
  }
  drawFooter(page,pageNo,fonts.regular);
