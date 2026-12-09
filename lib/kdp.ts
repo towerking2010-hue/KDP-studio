@@ -22,7 +22,7 @@ export function paperbackMargins(pageCount: number, bleed: boolean) {
 }
 
 export function getKdpChecks(book: KdpBook) {
-  const words = (book.manuscript || "").trim().split(/\\s+/).filter(Boolean).length;
+  const words = (book.manuscript || "").trim().split(/\s+/).filter(Boolean).length;
   const pages = Number(book.pages || 0);
   const keywordCount = (book.keywords || "").split(",").filter((x) => x.trim()).length;
   return [
@@ -43,23 +43,23 @@ function escapeHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function inlineMarkdown(value: string) {
-  return escapeHtml(value).replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>").replace(/\\*(.+?)\\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  return escapeHtml(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 export function markdownToHtml(source: string) {
-  const lines = source.replace(/\\r/g, "").split("\\n");
+  const lines = source.replace(/\r/g, "").split("\n");
   let html = "";
   let inList = false;
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) { if (inList) { html += "</ul>"; inList = false; } continue; }
-    const heading = line.match(/^(#{1,3})\\s+(.+)$/);
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
     if (heading) {
       if (inList) { html += "</ul>"; inList = false; }
       const level = heading[1].length;
       html += "<h" + level + ">" + inlineMarkdown(heading[2]) + "</h" + level + ">";
-    } else if (/^[-*]\\s+/.test(line)) {
+    } else if (/^[-*]\s+/.test(line)) {
       if (!inList) { html += "<ul>"; inList = true; }
-      html += "<li>" + inlineMarkdown(line.replace(/^[-*]\\s+/, "")) + "</li>";
+      html += "<li>" + inlineMarkdown(line.replace(/^[-*]\s+/, "")) + "</li>";
     } else {
       if (inList) { html += "</ul>"; inList = false; }
       html += "<p>" + inlineMarkdown(line) + "</p>";
@@ -77,7 +77,7 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   const title = escapeHtml(book.title);
   const author = escapeHtml(book.author || "");
   const subtitle = escapeHtml(book.subtitle || "");
-  const content = markdownToHtml(book.manuscript || "# " + book.title + "\\n\\nStart writing your manuscript here.");
+  const content = markdownToHtml(book.manuscript || "# " + book.title + "\n\nStart writing your manuscript here.");
   const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in .5in " + margins.gutter + "in}" +
     "*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11pt;line-height:1.5}" +
     "h1,h2,h3{font-family:Georgia,serif;page-break-after:avoid}h1{text-align:center;font-size:24pt;margin:1.2in 0 .4in}" +
