@@ -45,8 +45,8 @@ export function getKdpChecks(book: KdpBook) {
   const pages = Number(book.pages || 0);
   const minimumPages = book.paper === "standard" ? 72 : 24;
   const maximumPages = paperbackPageLimits(book.trim || "", book.paper || "white");
-  const minimumWords = ["Coloring book", "Journal & planner", "Low-content logbook"].includes(book.kind) ? 30 : 100;
-  const colorTrimUnsupported = book.trim === "8.27 x 11.69 in" && book.paper === "standard";
+  const minimumWords = ["Coloring book", "Journal & planner", "Low-content logbook"].includes(book.kind) ? 1 : 100;
+  const colorTrimUnsupported = maximumPages === 0;
   const keywordCount = (book.keywords || "").split(",").filter((x) => x.trim()).length;
   return [
     { label: "Book title entered", ok: !!book.title.trim(), detail: "A clear title is required." },
