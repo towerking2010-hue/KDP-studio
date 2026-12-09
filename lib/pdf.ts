@@ -18,7 +18,7 @@ export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:nu
  const titlePage=makePage(),titleFont=fonts.bold,center=(page:PDFPage,text:string,size:number,font:PDFFont,y:number)=>{if(!text)return;const t=fonts.usedFallbackFont?safeText(text):text;page.drawText(t,{x:(pageW-font.widthOfTextAtSize(t,size))/2,y,size,font,color:rgb(.1,.1,.13)});};
  center(titlePage,book.title,24,titleFont,pageH-pt(2.25));if(book.subtitle)center(titlePage,book.subtitle,13,fonts.italic,pageH-pt(2.85));center(titlePage,"By "+(book.author||""),11,fonts.regular,pageH-pt(3.55));
  const copyright=makePage();center(copyright,"Copyright © "+new Date().getFullYear()+" "+(book.author||""),9,fonts.regular,pageH-pt(3.6));center(copyright,"All rights reserved.",9,fonts.regular,pageH-pt(3.9));
- let pageNo=2,page=makePage(),y=pageH-top,bodyHasContent=false;
+ let pageNo=3,page=makePage(),y=pageH-top,bodyHasContent=false;
  const margins=()=>({left:pageNo%2===1?gutter:outside,right:pageNo%2===1?outside:gutter});
  const nextPage=()=>{drawFooter(page,pageNo,fonts.regular);page=makePage();pageNo++;y=pageH-top;};
  const textLines=(text:string,font:PDFFont,size:number,leading:number,indent=0)=>{const mm=margins(),available=pageW-mm.left-mm.right-indent,cleaned=fonts.usedFallbackFont?safeText(text):text,lines=wrap(cleaned,font,size,available);for(const line of lines){if(y<bottom+leading)nextPage();const current=margins();page.drawText(line,{x:current.left+indent,y,size,font,color:rgb(.12,.12,.15)});y-=leading;bodyHasContent=true;}};
