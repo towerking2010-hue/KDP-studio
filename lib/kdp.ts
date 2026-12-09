@@ -21,18 +21,30 @@ export function paperbackMargins(pageCount: number, bleed: boolean) {
   return { gutter, outside: bleed ? 0.375 : 0.25 };
 }
 
+export function paperbackPageLimits(trim: string, paper: string) {
+  const wideSquareOrLarge = trim === "8.5 x 11 in" || trim === "8.5 x 8.5 in";
+  const a4 = trim === "8.27 x 11.69 in";
+  const compactLandscape = trim === "8.25 x 6 in" || trim === "8.25 x 8.25 in";
+  if (wideSquareOrLarge) return paper === "cream" ? 550 : paper === "groundwood" ? 578 : paper === "standard" ? 600 : 590;
+  if (a4) return paper === "cream" ? 730 : paper === "groundwood" ? 764 : paper === "premium" ? 590 : 780;
+  if (compactLandscape) return paper === "cream" ? 750 : paper === "groundwood" ? 784 : paper === "standard" ? 600 : paper === "premium" ? 800 : 800;
+  return paper === "cream" ? 776 : paper === "groundwood" ? 812 : paper === "standard" ? 600 : 828;
+}
+
 export function getKdpChecks(book: KdpBook) {
   const words = (book.manuscript || "").trim().split(/\s+/).filter(Boolean).length;
   const pages = Number(book.pages || 0);
   const minimumPages = book.paper === "standard" ? 72 : 24;
+  const maximumPages = paperbackPageLimits(book.trim || "", book.paper || "white");
+  const minimumWords = ["Coloring book", "Journal & planner", "Low-content logbook"].includes(book.kind) ? 30 : 100;
   const keywordCount = (book.keywords || "").split(",").filter((x) => x.trim()).length;
   return [
     { label: "Book title entered", ok: !!book.title.trim(), detail: "A clear title is required." },
     { label: "Author name entered", ok: !!book.author?.trim(), detail: "Add your author or pen name." },
     { label: "Book description written", ok: (book.description || book.idea || "").trim().length >= 50, detail: "Prepare a reader-facing description (at least 50 characters)." },
     { label: "Keywords prepared", ok: keywordCount >= 3, detail: "Prepare relevant search phrases." },
-    { label: "Manuscript has content", ok: words >= 100, detail: words + " words in the current draft." },
-    { label: "Paperback page count in range", ok: pages >= minimumPages && pages <= 828, detail: "Minimum for this ink selection is " + minimumPages + " pages; maximum depends on trim and ink." },
+    { label: "Manuscript has content", ok: words >= minimumWords, detail: words + " words in the current draft; target at least " + minimumWords + " for this format." },
+    { label: "Paperback page count in range", ok: pages >= minimumPages && pages <= maximumPages, detail: "Allowed page range for this selection is " + minimumPages + "–" + maximumPages + " pages." },
     { label: "Trim size selected", ok: !!book.trim && !!trimSizes[book.trim], detail: book.trim || "Choose a supported trim size." },
     { label: "Paper and bleed reviewed", ok: !!book.paper, detail: "Confirm paper, ink, bleed and margins." },
     { label: "Cover design prepared", ok: !!book.coverColor && !!book.coverTagline, detail: "Verify cover art and exact dimensions against the KDP template." },
