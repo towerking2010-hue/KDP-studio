@@ -68,7 +68,7 @@ KDP Studio helps prepare source material; it does not guarantee Amazon acceptanc
 - Procedural colouring pages are simple vector patterns, not a full AI illustration engine.
 - There is no cloud collaboration, user authentication, payment system or direct upload to Amazon. You handle book setup, upload, pricing and publication in your own KDP account.
 
-## KDP preparation references
+## Deploy the website\n\nThe project is a standard Next.js application and can be deployed on Vercel. Import `towerking2010-hue/KDP-studio`, keep the project root as the root directory, and use the default Next.js build settings (`npm run build`). The core workspace does not require environment variables. Gemini drafting uses the API key entered by the user in their own browser. A Vercel project and domain are not created by this repository until you connect your hosting account and deploy it.\n\n## KDP preparation references
 
 - [Paperback submission guidelines](https://kdp.amazon.com/en_US/help/topic/G201857950)
 - [Trim size, bleed and margins](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6)
