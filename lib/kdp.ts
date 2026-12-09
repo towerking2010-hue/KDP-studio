@@ -37,15 +37,19 @@ export function getKdpChecks(book: KdpBook) {
   const minimumPages = book.paper === "standard" ? 72 : 24;
   const maximumPages = paperbackPageLimits(book.trim || "", book.paper || "white");
   const minimumWords = ["Coloring book", "Journal & planner", "Low-content logbook"].includes(book.kind) ? 30 : 100;
+  const colorTrimUnsupported = book.trim === "8.27 x 11.69 in" && book.paper === "standard";
   const keywordCount = (book.keywords || "").split(",").filter((x) => x.trim()).length;
   return [
     { label: "Book title entered", ok: !!book.title.trim(), detail: "A clear title is required." },
     { label: "Author name entered", ok: !!book.author?.trim(), detail: "Add your author or pen name." },
     { label: "Book description written", ok: (book.description || book.idea || "").trim().length >= 50, detail: "Prepare a reader-facing description (at least 50 characters)." },
     { label: "Keywords prepared", ok: keywordCount >= 3, detail: "Prepare relevant search phrases." },
+    { label: "Categories planned", ok: !!book.categories?.trim(), detail: "Choose appropriate KDP browse categories." },
+    { label: "Language selected", ok: !!book.language?.trim(), detail: "Confirm the manuscript language." },
     { label: "Manuscript has content", ok: words >= minimumWords, detail: words + " words in the current draft; target at least " + minimumWords + " for this format." },
     { label: "Paperback page count in range", ok: pages >= minimumPages && pages <= maximumPages, detail: "Allowed page range for this selection is " + minimumPages + "–" + maximumPages + " pages." },
     { label: "Trim size selected", ok: !!book.trim && !!trimSizes[book.trim], detail: book.trim || "Choose a supported trim size." },
+    { label: "Ink option supports this trim", ok: !colorTrimUnsupported, detail: colorTrimUnsupported ? "Standard colour is not listed for this A4 trim size." : "Check the current KDP options for your marketplace." },
     { label: "Paper and bleed reviewed", ok: !!book.paper, detail: "Confirm paper, ink, bleed and margins." },
     { label: "Cover design prepared", ok: !!book.coverColor && !!book.coverTagline, detail: "Verify cover art and exact dimensions against the KDP template." },
     { label: "Content rights checked", ok: book.rights === "owned" || book.rights === "licensed", detail: "Confirm rights for text, artwork, fonts and other assets." }
