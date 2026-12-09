@@ -65,27 +65,35 @@ function inlineMarkdown(value: string) {
 export function markdownToHtml(source: string) {
   const lines = source.replace(/\r/g, "").split("\n");
   let html = "";
-  let inList = false;
+  let listTag: "ul" | "ol" | null = null;
   for (const raw of lines) {
     const line = raw.trim();
-    if (!line) { if (inList) { html += "</ul>"; inList = false; } continue; }
+    if (!line) { if (listTag) { html += "</" + listTag + ">"; listTag = null; } continue; }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
     if (heading) {
-      if (inList) { html += "</ul>"; inList = false; }
+      if (listTag) { html += "</" + listTag + ">"; listTag = null; }
       const level = heading[1].length;
       html += "<h" + level + ">" + inlineMarkdown(heading[2]) + "</h" + level + ">";
-    } else if (/^[-*]\s+/.test(line)) {
-      if (!inList) { html += "<ul>"; inList = true; }
-      html += "<li>" + inlineMarkdown(line.replace(/^[-*]\s+/, "")) + "</li>";
+      continue;
+    }
+    const ordered = line.match(/^\d+[.)]\s+(.+)$/);
+    const unordered = line.match(/^[-*]\s+(.+)$/);
+    const nextTag = ordered ? "ol" : unordered ? "ul" : null;
+    if (nextTag) {
+      if (listTag !== nextTag) {
+        if (listTag) html += "</" + listTag + ">";
+        html += "<" + nextTag + ">";
+        listTag = nextTag;
+      }
+      html += "<li>" + inlineMarkdown((ordered || unordered)![1]) + "</li>";
     } else {
-      if (inList) { html += "</ul>"; inList = false; }
+      if (listTag) { html += "</" + listTag + ">"; listTag = null; }
       html += "<p>" + inlineMarkdown(line) + "</p>";
     }
   }
-  if (inList) html += "</ul>";
+  if (listTag) html += "</" + listTag + ">";
   return html;
 }
-
 export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bleed: boolean) {
   const dims = trimSizes[trim] || [6, 9];
   const margins = paperbackMargins(pages, bleed);
