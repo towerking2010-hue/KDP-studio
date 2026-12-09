@@ -33,7 +33,7 @@ Open **Manuscript**:
 
 ## 4. Create artwork and covers
 
-**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP/SVG uploads. Images are optimized and stored in the current browser project (up to 8 per book, with a 3.6 MB project artwork budget). The interior PDF adds each saved image as a separate full-page plate after the manuscript. Check the DPI warning; KDP requires 300 DPI minimum. The procedural SVG colouring-page generator creates 300-DPI-scale artwork and can add the page directly to the project's print illustrations.
+**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP/SVG uploads. Images are optimized and stored in the current browser project (up to 8 per book, with a 3.6 MB project artwork budget). Use **Insert in manuscript** on an artwork card to place it at the cursor position in the manuscript with an artwork marker; referenced images render inline in both the HTML preview and PDF. Images not referenced in the manuscript are added as full-page plates at the end. Check the DPI warning; KDP requires 300 DPI minimum. The procedural SVG colouring-page generator creates 300-DPI-scale artwork and can add the page directly to the project's print illustrations.
 
 **Cover** lets you choose a colour, tagline, author, paper type and page count / trim settings. The full-wrap SVG concept includes front, spine and back areas with a calculated estimated spine. The back cover uses the description from your book brief.
 
