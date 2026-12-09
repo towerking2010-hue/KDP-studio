@@ -3,7 +3,7 @@ export type KdpBook = {
   description?: string; idea?: string; keywords?: string; categories?: string;
   language?: string; rights?: string; manuscript?: string; trim?: string;
   pages?: number; paper?: string; bleed?: boolean; coverColor?: string;
-  coverTagline?: string;
+  coverTagline?: string; artwork?: Array<{id:string;name:string;prompt:string;dataUrl:string;mimeType:string}>;
 };
 
 export const trimSizes: Record<string, [number, number]> = {
@@ -71,13 +71,20 @@ function escapeHtml(value: string) {
 function inlineMarkdown(value: string) {
   return escapeHtml(value).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
 }
-export function markdownToHtml(source: string) {
+export function markdownToHtml(source: string, artwork: NonNullable<KdpBook["artwork"]> = []) {
   const lines = source.replace(/\r/g, "").split("\n");
   let html = "";
   let listTag: "ul" | "ol" | null = null;
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) { if (listTag) { html += "</" + listTag + ">"; listTag = null; } continue; }
+    const image = line.match(/^!\[([^\]]*)\]\(artwork:([^)]+)\)$/);
+    if (image) {
+      const art = artwork.find((item) => item.id === image[2]);
+      if (art) html += "<figure class=\"book-artwork\"><img src=\"" + escapeHtml(art.dataUrl) + "\" alt=\"" + escapeHtml(image[1] || art.name) + "\" /><figcaption>" + escapeHtml(image[1] || art.name) + "</figcaption></figure>";
+      else html += "<p>[Missing illustration: " + escapeHtml(image[1]) + "]</p>";
+      continue;
+    }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
     if (heading) {
       if (listTag) { html += "</" + listTag + ">"; listTag = null; }
@@ -111,13 +118,13 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   const title = escapeHtml(book.title);
   const author = escapeHtml(book.author || "");
   const subtitle = escapeHtml(book.subtitle || "");
-  const content = markdownToHtml(book.manuscript || "## Start writing your manuscript here.");
+  const content = markdownToHtml(book.manuscript || "## Start writing your manuscript here.", book.artwork || []);
   const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in}" + "@page:left{margin-left:" + margins.gutter + "in;margin-right:" + margins.outside + "in}" + "@page:right{margin-left:" + margins.outside + "in;margin-right:" + margins.gutter + "in}" +
     "*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11pt;line-height:1.5}" +
     "h1,h2,h3{font-family:Georgia,serif;page-break-after:avoid}h1{text-align:center;font-size:24pt;margin:1.2in 0 .4in}" +
     "h2{font-size:17pt;margin-top:1.1em}h3{font-size:13pt}p{orphans:3;widows:3;text-indent:1.5em;margin:.25em 0}" +
     "li{margin:.35em 0}ul{padding-left:1.2em}.title-page{text-align:center;page-break-after:always;padding-top:2in}" +
-    ".title-page h1{margin:0 0 .4in}.author{text-align:center;text-indent:0}.copyright{page-break-after:always;text-align:center;font-size:9pt;padding-top:4in}" +
+    ".title-page h1{margin:0 0 .4in}.author{text-align:center;text-indent:0}.book-artwork{margin:1em auto;text-align:center;page-break-inside:avoid}.book-artwork img{max-width:100%;max-height:6.5in;object-fit:contain}.book-artwork figcaption{font-size:8pt;text-indent:0;margin-top:.15in}.copyright{page-break-after:always;text-align:center;font-size:9pt;padding-top:4in}" +
     ".notice{font:10pt Arial,sans-serif;background:#fff8df;padding:12px;margin:12px 0}@media print{.notice{display:none}}@media screen{body{max-width:8.5in;margin:24px auto;padding:40px;background:white;box-shadow:0 1px 16px #ddd}}";
   return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + title + " — Interior</title><style>" + css +
     "</style></head><body><div class=\"notice\">Production preview only. Verify final page size, margins, bleed, embedded fonts and image resolution in a professional PDF workflow and KDP Previewer before upload.</div>" +
