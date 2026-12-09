@@ -48,8 +48,9 @@ Open **Interior**:
 - Enable full bleed only if the interior artwork reaches the page edges.
 - Review the estimated gutter and outside margins.
 - Export the printable HTML preview.
+- Export an interior PDF proof and full-wrap cover PDF concept from the Export tab.
 
-Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. This is not a PDF/X production export and does not embed fonts or verify image DPI. Inspect every page and use the KDP Previewer.
+Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. The generated PDF is a review proof, not a certified PDF/X production file. It uses standard PDF fonts, may replace unsupported non-Latin glyphs, and does not verify image DPI or guarantee final pagination. Inspect every page and use the KDP Previewer. The cover PDF is a concept only; use the exact downloaded KDP cover template to verify spine, bleed, barcode and safe zones.
 
 ## 6. Run the KDP preparation checks
 
