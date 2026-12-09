@@ -78,13 +78,13 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   const author = escapeHtml(book.author || "");
   const subtitle = escapeHtml(book.subtitle || "");
   const content = markdownToHtml(book.manuscript || "# " + book.title + "\n\nStart writing your manuscript here.");
-  const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in .5in " + margins.gutter + "in}" +
+  const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in}" + "@page:left{margin-left:" + margins.gutter + "in;margin-right:" + margins.outside + "in}" + "@page:right{margin-left:" + margins.outside + "in;margin-right:" + margins.gutter + "in}" +
     "*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11pt;line-height:1.5}" +
     "h1,h2,h3{font-family:Georgia,serif;page-break-after:avoid}h1{text-align:center;font-size:24pt;margin:1.2in 0 .4in}" +
     "h2{font-size:17pt;margin-top:1.1em}h3{font-size:13pt}p{orphans:3;widows:3;text-indent:1.5em;margin:.25em 0}" +
     "li{margin:.35em 0}ul{padding-left:1.2em}.title-page{text-align:center;page-break-after:always;padding-top:2in}" +
     ".title-page h1{margin:0 0 .4in}.author{text-align:center;text-indent:0}.copyright{page-break-after:always;text-align:center;font-size:9pt;padding-top:4in}" +
-    ".notice{font:10pt Arial,sans-serif;background:#fff8df;padding:12px;margin:12px 0}@media screen{body{max-width:8.5in;margin:24px auto;padding:40px;background:white;box-shadow:0 1px 16px #ddd}}";
+    ".notice{font:10pt Arial,sans-serif;background:#fff8df;padding:12px;margin:12px 0}@media print{.notice{display:none}}@media screen{body{max-width:8.5in;margin:24px auto;padding:40px;background:white;box-shadow:0 1px 16px #ddd}}";
   return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + title + " — Interior</title><style>" + css +
     "</style></head><body><div class=\"notice\">Production preview only. Verify final page size, margins, bleed, embedded fonts and image resolution in a professional PDF workflow and KDP Previewer before upload.</div>" +
     "<section class=\"title-page\"><h1>" + title + "</h1><p class=\"author\">" + subtitle + "</p><p class=\"author\">By " + author + "</p></section>" +
