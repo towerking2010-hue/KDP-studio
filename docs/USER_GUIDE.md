@@ -33,7 +33,7 @@ Open **Manuscript**:
 
 ## 4. Create artwork and covers
 
-**Illustrations** creates original procedural SVG colouring-page art. Choose a style, preview it and download the SVG. These patterns are basic vector artwork, not AI-generated illustrations.
+**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP uploads. Images are optimized and stored in the current browser project (up to 8 per book). The procedural SVG colouring-page generator remains available as a simple fallback. Generated image quality, resolution and rights must be reviewed before print.
 
 **Cover** lets you choose a colour, tagline, author, paper type and page count / trim settings. The full-wrap SVG concept includes front, spine and back areas with a calculated estimated spine. The back cover uses the description from your book brief.
 
@@ -48,8 +48,9 @@ Open **Interior**:
 - Enable full bleed only if the interior artwork reaches the page edges.
 - Review the estimated gutter and outside margins.
 - Export the printable HTML preview.
+- Export an interior PDF proof and full-wrap cover PDF concept from the Export tab.
 
-Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. This is not a PDF/X production export and does not embed fonts or verify image DPI. Inspect every page and use the KDP Previewer.
+Open the downloaded HTML file in a desktop browser and choose **Print → Save as PDF** to create a proof for review. The generated PDF is a review proof, not a certified PDF/X production file. It uses standard PDF fonts, may replace unsupported non-Latin glyphs, and does not verify image DPI or guarantee final pagination. Inspect every page and use the KDP Previewer. The cover PDF is a concept only; use the exact downloaded KDP cover template to verify spine, bleed, barcode and safe zones.
 
 ## 6. Run the KDP preparation checks
 
