@@ -120,7 +120,7 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   const author = escapeHtml(book.author || "");
   const subtitle = escapeHtml(book.subtitle || "");
   const content = markdownToHtml(book.manuscript || "## Start writing your manuscript here.", book.artwork || []);
-  const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in}" + "@page:left{margin-left:" + margins.gutter + "in;margin-right:" + margins.outside + "in}" + "@page:right{margin-left:" + margins.outside + "in;margin-right:" + margins.gutter + "in}" +
+  const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + outsideMargin + "in}" + "@page:left{margin-left:" + outsideMargin + "in;margin-right:" + margins.gutter + "in}" + "@page:right{margin-left:" + margins.gutter + "in;margin-right:" + outsideMargin + "in}" +
     "*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11pt;line-height:1.5}" +
     "h1,h2,h3{font-family:Georgia,serif;page-break-after:avoid}h1{text-align:center;font-size:24pt;margin:1.2in 0 .4in}" +
     "h2{font-size:17pt;margin-top:1.1em}h3{font-size:13pt}p{orphans:3;widows:3;text-indent:1.5em;margin:.25em 0}" +
