@@ -30,7 +30,7 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-The PDF regression suite checks generated PDF structure and page dimensions, even-page handling, bleed dimensions, cover dimensions and paper-specific spine calculations. A green build does not establish Amazon acceptance or visual correctness of a particular manuscript.
+The PDF regression suite now also generates a deterministic long-form sample manuscript and checks that its 6 × 9-inch interior lays out to roughly 100 even-numbered pages; it generates the matching 100-page cream-paper cover and verifies the expected 0.2500-inch spine and 12.5000 × 9.2500-inch wrap. The automated fixture uses pdf-lib's fallback font to exercise layout only; it does **not** verify licensed-font embedding, visual typography, the user's actual manuscript, marketplace template fit or Amazon acceptance. A green build does not establish those external results.
 
 ## Manual in-app sample run
 
