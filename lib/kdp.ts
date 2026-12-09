@@ -114,5 +114,5 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
     "</style></head><body><div class=\"notice\">Production preview only. Verify final page size, margins, bleed, embedded fonts and image resolution in a professional PDF workflow and KDP Previewer before upload.</div>" +
     "<section class=\"title-page\"><h1>" + title + "</h1><p class=\"author\">" + subtitle + "</p><p class=\"author\">By " + author + "</p></section>" +
     "<section class=\"copyright\"><p>Copyright © " + new Date().getFullYear() + " " + author + "</p><p>All rights reserved.</p></section>" +
-    (book.description ? "<section class=\"description\"><h2>About this book</h2><p>" + escapeHtml(book.description) + "</p></section>" : "") + content + "</body></html>";
+    content + "</body></html>";
 }
