@@ -33,7 +33,7 @@ Start projects for:
 - Library backup and restore as JSON.
 - Responsive dashboard and project workspaces.
 
-## Run locally
+## Quick start guide\n\nSee [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the complete workflow from project creation through manual KDP upload.\n\n## Run locally
 
 ```bash
 npm install
