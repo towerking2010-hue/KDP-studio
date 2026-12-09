@@ -40,7 +40,7 @@ export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:nu
  if(pdf.getPageCount()%2!==0)pdf.addPage([pageW,pageH]);
  const bytes=new Uint8Array(await pdf.save());return {blob:new Blob([bytes.buffer as ArrayBuffer],{type:"application/pdf"}),pageCount:pdf.getPageCount(),lowDpiImages,usedFallbackFont:fonts.usedFallbackFont};
 }
-export type CoverPdfResult={blob:Blob;spineWidth:number;coverWidth:number;coverHeight:number;coverImageDpi?:number};
+export type CoverPdfResult={blob:Blob;spineWidth:number;coverWidth:number;coverHeight:number;coverImageDpi?:number;usedFallbackFont:boolean};
 export async function buildCoverPdf(book:KdpBook,trim:string,pages:number,paper:string,coverArtwork?:PdfArtwork|null,fontBytes?:Uint8Array):Promise<CoverPdfResult>{
  const pdf=await PDFDocument.create(),fonts=await loadFonts(pdf,fontBytes),[w,h]=trimSizes[trim]||[6,9],spine=paperbackSpineWidth(pages,paper),bleed=.125,width=w*2+spine+bleed*2,height=h+bleed*2,page=pdf.addPage([pt(width),pt(height)]),hex=(book.coverColor||"#6656c9").replace("#",""),c=hex.length===6?rgb(parseInt(hex.slice(0,2),16)/255,parseInt(hex.slice(2,4),16)/255,parseInt(hex.slice(4,6),16)/255):rgb(.4,.33,.78),backW=pt(w),spineW=pt(spine),frontX=pt(bleed+w+spine),trimH=pt(h),trimY=pt(bleed);
 
@@ -51,5 +51,5 @@ export async function buildCoverPdf(book:KdpBook,trim:string,pages:number,paper:
  const backX=pt(bleed);centerText(title,fonts.bold,13,backX+backW/2,trimY+trimH-pt(.55),backW-2*coverSafe);page.drawText("ABOUT THIS BOOK",{x:backX+coverSafe,y:trimY+trimH-pt(.95),size:8,font:fonts.bold,color:rgb(1,1,1)});let descY=trimY+trimH-pt(1.18);for(const line of wrap(fonts.usedFallbackFont?safeText(book.description||"About this book"):book.description||"About this book",fonts.regular,9,backW-2*coverSafe).slice(0,18)){page.drawText(line,{x:backX+coverSafe,y:descY,size:9,font:fonts.regular,color:rgb(1,1,1)});descY-=13;}
  const barcodeW=pt(2),barcodeH=pt(1.2);page.drawRectangle({x:backX+backW-barcodeW-coverSafe,y:trimY+coverSafe,width:barcodeW,height:barcodeH,color:rgb(1,1,1)});
  if(pages>=80&&spine>.125){const value=fonts.usedFallbackFont?safeText(title):title,available=spineW-pt(.125);let size=8;while(size>5&&fonts.bold.widthOfTextAtSize(value,size)>trimH-pt(.5))size-=.5;if(fonts.bold.widthOfTextAtSize(value,size)<=trimH-pt(.5))page.drawText(value,{x:pt(bleed+w)+spineW/2-size/2,y:trimY+trimH/2-fonts.bold.widthOfTextAtSize(value,size)/2,size,font:fonts.bold,color:rgb(1,1,1),rotate:degrees(90)});}
- const bytes=new Uint8Array(await pdf.save());return {blob:new Blob([bytes.buffer as ArrayBuffer],{type:"application/pdf"}),spineWidth:spine,coverWidth:width,coverHeight:height,coverImageDpi};
+ const bytes=new Uint8Array(await pdf.save());return {blob:new Blob([bytes.buffer as ArrayBuffer],{type:"application/pdf"}),spineWidth:spine,coverWidth:width,coverHeight:height,coverImageDpi,usedFallbackFont:fonts.usedFallbackFont};
 }
