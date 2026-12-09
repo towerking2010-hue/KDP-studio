@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { getKdpChecks, paperbackMargins, paperbackPageLimits, paperbackSpineWidth } from "./kdp";
+import { getKdpChecks, markdownToHtml, paperbackMargins, paperbackPageLimits, paperbackSpineWidth } from "./kdp";
 
 describe("KDP print calculations", () => {
+  it("renders saved artwork markers as inline figures in HTML proofs", () => {
+    const html = markdownToHtml("A story\n\n![Fox](artwork:fox-1)", [{ id:"fox-1", name:"Fox", prompt:"A fox", dataUrl:"data:image/jpeg;base64,abc", mimeType:"image/jpeg" }]);
+    expect(html).toContain('alt="Fox"');
+    expect(html).toContain("<figcaption>Fox</figcaption>");
+  });
+
   it("uses the published page-count gutter thresholds", () => {
     expect(paperbackMargins(150, false).gutter).toBe(0.375);
     expect(paperbackMargins(151, false).gutter).toBe(0.5);
