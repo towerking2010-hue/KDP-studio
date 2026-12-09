@@ -33,7 +33,7 @@ Open **Manuscript**:
 
 ## 4. Create artwork and covers
 
-**Illustrations** creates original procedural SVG colouring-page art. Choose a style, preview it and download the SVG. These patterns are basic vector artwork, not AI-generated illustrations.
+**Illustrations** can generate book artwork with Gemini using the API key saved in Manuscript, or accept your own PNG/JPEG/WebP uploads. Images are optimized and stored in the current browser project (up to 8 per book). The procedural SVG colouring-page generator remains available as a simple fallback. Generated image quality, resolution and rights must be reviewed before print.
 
 **Cover** lets you choose a colour, tagline, author, paper type and page count / trim settings. The full-wrap SVG concept includes front, spine and back areas with a calculated estimated spine. The back cover uses the description from your book brief.
 
