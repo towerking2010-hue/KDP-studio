@@ -79,7 +79,7 @@ export function markdownToHtml(source: string, artwork: NonNullable<KdpBook["art
     const line = raw.trim();
     if (!line) { if (listTag) { html += "</" + listTag + ">"; listTag = null; } continue; }
     const image = line.match(/^!\[([^\]]*)\]\(artwork:([^)]+)\)$/);
-    if (image) {
+    if (image) {\n      if (listTag) { html += "</" + listTag + ">"; listTag = null; }
       const art = artwork.find((item) => item.id === image[2]);
       if (art) html += "<figure class=\"book-artwork\"><img src=\"" + escapeHtml(art.dataUrl) + "\" alt=\"" + escapeHtml(image[1] || art.name) + "\" /><figcaption>" + escapeHtml(image[1] || art.name) + "</figcaption></figure>";
       else html += "<p>[Missing illustration: " + escapeHtml(image[1]) + "]</p>";
