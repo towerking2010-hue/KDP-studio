@@ -24,6 +24,7 @@ Start projects for:
 - Format-specific starter outlines and manuscript structures.
 - Manuscript editor with word count and optional Gemini AI drafting / continuation using your own Google AI Studio API key.
 - Book details workspace for author, subtitle, customer-facing description, keywords, categories/themes, language and rights confirmation.
+- Gemini image generation for book illustrations and colouring artwork (requires your own Google AI Studio API key), plus optimized user image uploads stored in each local project.
 - Procedural SVG colouring-page generator with several styles.
 - Paperback cover concept designer with trim/paper-based spine estimate and full-wrap SVG concept export.
 - Interior setup for supported trim sizes, paper/ink and bleed selection.
@@ -67,7 +68,7 @@ KDP Studio helps prepare source material; it does not guarantee Amazon acceptanc
 - The HTML interior and generated PDFs are production proofs, not certified print-ready PDF/X files. The PDF generator uses standard PDF fonts and substitutes unsupported glyphs; it does not embed a full Unicode font family, inspect image DPI, flatten print layers, or guarantee exact pagination. Review every page, especially Sinhala, Tamil, Japanese and other non-Latin text.
 - The paperback SVG/PDF cover exports are design concepts, not final print-ready cover files. Their spine calculation is an estimate; replace/verify dimensions, bleed, barcode and safe zones against the exact downloaded [KDP Cover Calculator and Template](https://kdp.amazon.com/en_US/cover-templates).
 - Page-count maxima, available trim sizes, paper options and margins vary by print option. Always check current KDP specifications and the downloaded template for the exact book.
-- Procedural colouring pages are simple vector patterns, not a full AI illustration engine.
+- AI illustration generation depends on your own Google API key, model availability, quotas and billing. Generated/uploaded assets are optimized browser-local JPEGs (up to 8 per book); verify resolution and print quality. The simple procedural SVG patterns remain a separate fallback.
 - There is no cloud collaboration, user authentication, payment system or direct upload to Amazon. You handle book setup, upload, pricing and publication in your own KDP account.
 
 ## Deploy the website\n\nThe project is a standard Next.js application and can be deployed on Vercel. Import `towerking2010-hue/KDP-studio`, keep the project root as the root directory, and use the default Next.js build settings (`npm run build`). The core workspace does not require environment variables. Gemini drafting uses the API key entered by the user in their own browser. A Vercel project and domain are not created by this repository until you connect your hosting account and deploy it.\n\n## KDP preparation references
