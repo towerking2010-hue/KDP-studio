@@ -27,7 +27,9 @@ Start projects for:
 - Procedural SVG colouring-page generator with several styles.
 - Paperback cover concept designer with trim/paper-based spine estimate and full-wrap SVG concept export.
 - Interior setup for supported trim sizes, paper/ink and bleed selection.
-- Printable HTML interior preview with trim-size page setup and mirrored gutter/outside margins. Open the exported HTML in a browser and use Print → Save as PDF for a draft proof.
+- Printable HTML interior preview with trim-size page setup and mirrored gutter/outside margins.
+- Client-generated interior PDF proof with title/copyright pages, trim dimensions and mirrored margins.
+- Client-generated full-wrap cover PDF concept with estimated spine, front/back panels and reserved barcode area.
 - KDP preparation checklist based on the entered project details.
 - Export manuscript as Markdown or TXT, interior HTML preview, cover SVG concept, colouring SVG, KDP metadata sheet and complete project JSON.
 - Library backup and restore as JSON.
@@ -62,8 +64,8 @@ Projects are stored in the current browser's local storage. There is no account,
 
 KDP Studio helps prepare source material; it does not guarantee Amazon acceptance or replace the KDP Previewer.
 
-- The HTML interior is a layout preview / draft. It is not a certified print-ready PDF/X file, does not embed fonts, and does not inspect image DPI or flatten print layers.
-- The paperback cover export is an editable SVG concept, not a final print-ready cover PDF. Verify exact spine width, bleed, barcode and safe zones using the current [KDP Cover Calculator and Templates](https://kdp.amazon.com/en_US/cover-templates).
+- The HTML interior and generated PDFs are production proofs, not certified print-ready PDF/X files. The PDF generator uses standard PDF fonts and substitutes unsupported glyphs; it does not embed a full Unicode font family, inspect image DPI, flatten print layers, or guarantee exact pagination. Review every page, especially Sinhala, Tamil, Japanese and other non-Latin text.
+- The paperback SVG/PDF cover exports are design concepts, not final print-ready cover files. Their spine calculation is an estimate; replace/verify dimensions, bleed, barcode and safe zones against the exact downloaded [KDP Cover Calculator and Template](https://kdp.amazon.com/en_US/cover-templates).
 - Page-count maxima, available trim sizes, paper options and margins vary by print option. Always check current KDP specifications and the downloaded template for the exact book.
 - Procedural colouring pages are simple vector patterns, not a full AI illustration engine.
 - There is no cloud collaboration, user authentication, payment system or direct upload to Amazon. You handle book setup, upload, pricing and publication in your own KDP account.
