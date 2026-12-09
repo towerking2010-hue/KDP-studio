@@ -33,7 +33,7 @@ export async function buildInteriorPdf(book:KdpBook,trim:string,_pageEstimate:nu
  for(const art of artwork){
   let bytes:Uint8Array;try{bytes=dataBytes(art.dataUrl);}catch{continue;}
   let image;try{image=art.mimeType==="image/png"?await pdf.embedPng(bytes):await pdf.embedJpg(bytes);}catch{continue;}
-  nextPage();const mm=margins(),maxW=bleed?pageW:pageW-mm.left-mm.right,maxH=bleed?pageH:pageH-top-bottom-pt(.3),scale=bleed?Math.max(maxW/image.width,maxH/image.height):Math.min(maxW/image.width,maxH/image.height),drawW=image.width*scale,drawH=image.height*scale,x=bleed?(pageW-drawW)/2:mm.left+(maxW-drawW)/2,yImage=bleed?(pageH-drawH)/2:bottom+(maxH-drawH)/2;
+  nextPage();const mm=margins(),rightPage=pageNo%2===1,inside=rightPage?gutter:outside,maxW=bleed?pageW-gutter:pageW-mm.left-mm.right,maxH=bleed?pageH:pageH-top-bottom-pt(.3),scale=bleed?Math.max(maxW/image.width,maxH/image.height):Math.min(maxW/image.width,maxH/image.height),drawW=image.width*scale,drawH=image.height*scale,x=bleed?(rightPage?gutter:0):mm.left+(maxW-drawW)/2,yImage=bleed?(pageH-drawH)/2:bottom+(maxH-drawH)/2;
   page.drawImage(image,{x,y:yImage,width:drawW,height:drawH});const dpiX=image.width/(drawW/72),dpiY=image.height/(drawH/72);if(Math.min(dpiX,dpiY)<300)lowDpiImages.push(art.name+" ("+Math.round(Math.min(dpiX,dpiY))+" DPI at placed size)");
  }
  drawFooter(page,pageNo,fonts.regular);
