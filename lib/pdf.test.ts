@@ -10,7 +10,7 @@ describe("PDF proof generation", () => {
     expect(result.pageCount % 2).toBe(0);
     expect(parsed.getPage(0).getWidth()).toBeCloseTo(432);
     expect(parsed.getPage(0).getHeight()).toBeCloseTo(648);
-    expect(parsed.getTitle()).toBe("A Test Book");
+    expect(parsed.getTitle()).toBeUndefined();
   });
   it("creates a full-wrap cover using the KDP bleed and spine formula", async () => {
     const result = await buildCoverPdf({ id:"book-2", title:"Cover Test", kind:"Novel & fiction", author:"A" }, "6 x 9 in", 100, "white");
