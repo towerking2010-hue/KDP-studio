@@ -94,7 +94,7 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   const title = escapeHtml(book.title);
   const author = escapeHtml(book.author || "");
   const subtitle = escapeHtml(book.subtitle || "");
-  const content = markdownToHtml(book.manuscript || "# " + book.title + "\n\nStart writing your manuscript here.");
+  const content = markdownToHtml(book.manuscript || "## Start writing your manuscript here.");
   const css = "@page{size:" + width + "in " + height + "in;margin:.5in " + margins.outside + "in}" + "@page:left{margin-left:" + margins.gutter + "in;margin-right:" + margins.outside + "in}" + "@page:right{margin-left:" + margins.outside + "in;margin-right:" + margins.gutter + "in}" +
     "*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11pt;line-height:1.5}" +
     "h1,h2,h3{font-family:Georgia,serif;page-break-after:avoid}h1{text-align:center;font-size:24pt;margin:1.2in 0 .4in}" +
@@ -105,5 +105,6 @@ export function buildInteriorHtml(book: KdpBook, trim: string, pages: number, bl
   return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + title + " — Interior</title><style>" + css +
     "</style></head><body><div class=\"notice\">Production preview only. Verify final page size, margins, bleed, embedded fonts and image resolution in a professional PDF workflow and KDP Previewer before upload.</div>" +
     "<section class=\"title-page\"><h1>" + title + "</h1><p class=\"author\">" + subtitle + "</p><p class=\"author\">By " + author + "</p></section>" +
-    "<section class=\"copyright\"><p>Copyright © " + new Date().getFullYear() + " " + author + "</p><p>All rights reserved.</p></section>" + content + "</body></html>";
+    "<section class=\"copyright\"><p>Copyright © " + new Date().getFullYear() + " " + author + "</p><p>All rights reserved.</p></section>" +
+    (book.description ? "<section class=\"description\"><h2>About this book</h2><p>" + escapeHtml(book.description) + "</p></section>" : "") + content + "</body></html>";
 }
