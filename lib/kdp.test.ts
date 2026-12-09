@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getKdpChecks, markdownToHtml, paperbackMargins, paperbackPageLimits, paperbackSpineWidth } from "./kdp";
+import { buildInteriorHtml, getKdpChecks, markdownToHtml, paperbackMargins, paperbackPageLimits, paperbackSpineWidth } from "./kdp";
 
 describe("KDP print calculations", () => {
   it("renders saved artwork markers as inline figures in HTML proofs", () => {
@@ -8,6 +8,12 @@ describe("KDP print calculations", () => {
     expect(html).toContain("<figcaption>Fox</figcaption>");
   });
 
+  it("keeps mirrored inside gutters and trim-safe outside bleed margins in HTML proofs", () => {
+    const html = buildInteriorHtml({ id:"margin-test", title:"Margins", kind:"Novel & fiction" }, "6 x 9 in", 120, true);
+    expect(html).toContain("@page:left{margin-left:0.5in;margin-right:0.375in}");
+    expect(html).toContain("@page:right{margin-left:0.375in;margin-right:0.5in}");
+    expect(html).toContain("6.125in 9.25in");
+  });
   it("uses the published page-count gutter thresholds", () => {
     expect(paperbackMargins(150, false).gutter).toBe(0.375);
     expect(paperbackMargins(151, false).gutter).toBe(0.5);
